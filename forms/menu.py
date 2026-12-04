@@ -7,6 +7,8 @@ class Menu():
     def __init__(self):
         # Size
         self.window = CTk(fg_color="#b7e9ed")
+        # width = 1366
+        # height = 768
         width = (int(self.window.winfo_screenwidth()))
         height = (int(self.window.winfo_screenheight()))
         w = int(width*0.5)
@@ -21,17 +23,13 @@ class Menu():
         # Buttons
         add = CTkButton(self.window, width=w*0.23, height=h*0.077, fg_color="#4763d6", text_color="white", text="Agregar Cliente", font=titulos, command=self.Agregar)
         add.pack(side=TOP, pady=(75,35))
-        search = CTkButton(self.window, width=w*0.23, height=h*0.077, fg_color="#4763d6", text_color="white", text="Buscar por Cedula", font=titulos, command=self.Search)
-        search.pack(side=TOP, pady=(0, 35))
         list = CTkButton(self.window, width=w*0.23, height=h*0.077, fg_color="#4763d6", text_color="white", text="Lista de Clientes", font=titulos, command=self.List)
-        list.pack(side=TOP, pady=(0, 0))
+        list.pack(side=TOP, pady=(0, 35))
+        exit = CTkButton(self.window, width=w*0.23, height=h*0.077, fg_color="#4763d6", text_color="white", text="Salir", font=titulos, command=self.Salir)
+        exit.pack(side=TOP, pady=(0, 0))
         self.window.mainloop()
 
     def Agregar(self):
-        self.window.withdraw()
-        AddClient(self.window, None)
-
-    def Search(self):
         search_entry = CTkInputDialog(text="Ingrese la cedula:", title="Busqueda")
         globals.c_window(search_entry, 300, 200)
         cedula = search_entry.get_input()
@@ -39,13 +37,16 @@ class Menu():
             client = Client.clientExist(cedula)
             if (client):
                 self.window.withdraw()
-                AddClient(self.window, client)
+                AddClient(self.window, client, None)
             else:
-                Message(title="Error", message=f"No se encontró el usuario con la cedula: {cedula}", icon="cancel")
+                AddClient(self.window, None, cedula)
                 
     def List(self):
         self.window.withdraw()
         ClientList(self.window)
+
+    def Salir(self):
+        self.window.destroy()
 
 from forms.addClient import AddClient
 from forms.clientList import ClientList      

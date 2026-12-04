@@ -6,10 +6,11 @@ from controllers.client import Client
 from controllers.terapy import Terapy
 
 class AddClient():
-    def __init__(self, main, client):
+    def __init__(self, main, client, cedula):
         # Size
         self.main = main
         self.client = client
+        self.id = cedula
         size = globals.getSize()
         self.w = int(size[0]*0.8)
         self.h = int(size[1]*0.8)
@@ -92,6 +93,8 @@ class AddClient():
             self.correo.insert(0, self.client[3])
             self.telefono.insert(0, self.client[4])
             self.enfermedades.insert('0.0', self.client[5])
+        else:
+            self.cedula.insert(0, self.id)
 
     def Add(self):
         client = []
